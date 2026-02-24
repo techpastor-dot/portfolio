@@ -3,7 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>David Sunday — Video Editor & Creative Director</title>
+
+  <!-- ══════════════════════════════════════
+       PRIMARY SEO
+  ══════════════════════════════════════ -->
+  <title>David Sunday | Video Editor & Creative Director | Motion Graphics Nigeria</title>
+  <meta name="description" content="David Sunday is a professional video editor and creative director based in Nigeria. Specialising in motion graphics, brand videos, Web3 content, short-form social media editing, and educational explainers. View portfolio at techpastor.vercel.app."/>
+  <meta name="keywords" content="video editor, video editing portfolio, creative director, motion graphics, video editor Nigeria, brand video editor, short form video editor, TikTok video editor, Instagram reels editor, YouTube video editor, Web3 video content, motion graphics designer, video production, content creator, David Sunday, TechPastor, video editor for hire, social media video editor, explainer video, hype video"/>
+  <meta name="author" content="David Sunday"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="theme-color" content="#08060f"/>
+  <link rel="canonical" href="https://techpastor.vercel.app/"/>
+
+  <!-- ══════════════════════════════════════
+       OPEN GRAPH (Facebook, LinkedIn, WhatsApp)
+  ══════════════════════════════════════ -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://techpastor.vercel.app/"/>
+  <meta property="og:title" content="David Sunday | Video Editor & Creative Director"/>
+  <meta property="og:description" content="Turning ideas into content that converts. Professional video editing, motion graphics & creative direction for brands that mean business."/>
+  <meta property="og:image" content="https://techpastor.vercel.app/og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:site_name" content="David Sunday Portfolio"/>
+  <meta property="og:locale" content="en_NG"/>
+
+  <!-- ══════════════════════════════════════
+       TWITTER / X CARD
+  ══════════════════════════════════════ -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:site" content="@the_tecpastor"/>
+  <meta name="twitter:creator" content="@the_tecpastor"/>
+  <meta name="twitter:title" content="David Sunday | Video Editor & Creative Director"/>
+  <meta name="twitter:description" content="Turning ideas into content that converts. Motion graphics, brand videos, Web3 content & more."/>
+  <meta name="twitter:image" content="https://techpastor.vercel.app/og-image.jpg"/>
+
+  <!-- ══════════════════════════════════════
+       SCHEMA.ORG STRUCTURED DATA (JSON-LD)
+       Helps Google understand who you are
+  ══════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David Sunday",
+    "alternateName": "TechPastor",
+    "url": "https://techpastor.vercel.app",
+    "image": "https://techpastor.vercel.app/og-image.jpg",
+    "description": "Professional video editor and creative director specialising in motion graphics, brand videos, Web3 content, and short-form social media editing.",
+    "jobTitle": "Video Editor & Creative Director",
+    "knowsAbout": [
+      "Video Editing",
+      "Motion Graphics",
+      "Creative Direction",
+      "Short-form Content",
+      "Brand Videos",
+      "Web3 Content",
+      "Educational Explainers",
+      "Social Media Content Strategy",
+      "DaVinci Resolve",
+      "Adobe Premiere Pro",
+      "After Effects"
+    ],
+    "sameAs": [
+      "https://x.com/the_tecpastor",
+      "https://wa.me/message/7QHPBSUKKICOA1"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "description": "Video editing, motion graphics, and creative direction services for brands and creators.",
+      "url": "https://techpastor.vercel.app/#services"
+    }
+  }
+  </script>
+
+  <!-- ══════════════════════════════════════
+       FONTS
+  ══════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1081,10 +1159,6 @@
       .service-name { font-size: 20px; }
     }
   </style>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -1119,7 +1193,7 @@
   </div>
 
   <!-- ── HERO SECTION ── -->
-  <section class="hero">
+  <section class="hero" aria-label="Hero - David Sunday Video Editor and Creative Director">
     <div class="hero-bg-text">DS</div>
 
     <div class="hero-eyebrow">Video Editor & Creative Director</div>
@@ -1163,7 +1237,7 @@
   </section>
 
   <!-- ── WORK SECTION ── -->
-  <section id="work" class="section-pad">
+  <section id="work" class="section-pad" aria-label="Portfolio Work Samples">
     <span class="section-label">Selected Work</span>
     <h2 class="section-title">What I've<br>Built</h2>
 
@@ -1241,7 +1315,7 @@
   </section>
 
   <!-- ── SERVICES SECTION ── -->
-  <section id="services" class="section-pad">
+  <section id="services" class="section-pad" aria-label="Video Editing and Motion Graphics Services">
     <div class="services-layout">
 
       <div class="services-left">
@@ -1365,6 +1439,7 @@
       }
     });
 
+
     // Modal
     function openModal(card) {
       const videoId = card.getAttribute('data-video');
@@ -1387,6 +1462,8 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeModal();
     });
-  </script>
+  </script>  <!-- ── VERCEL ANALYTICS ── -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
 </body>
 </html>

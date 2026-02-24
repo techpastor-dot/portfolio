@@ -1158,9 +1158,176 @@
 
       .service-name { font-size: 20px; }
     }
+
+    /* ══════════════════════════════════════
+       CUSTOM CURSOR
+    ══════════════════════════════════════ */
+    * { cursor: none !important; }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      top: 0; left: 0;
+      transition: opacity 0.2s;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(168,85,247,0.6);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      top: 0; left: 0;
+      transition: width 0.3s cubic-bezier(0.16,1,0.3,1),
+                  height 0.3s cubic-bezier(0.16,1,0.3,1),
+                  border-color 0.3s ease,
+                  opacity 0.2s;
+    }
+
+    .cursor-ring.expanded {
+      width: 64px; height: 64px;
+      border-color: var(--accent);
+      background: rgba(168,85,247,0.06);
+    }
+
+    .cursor-dot.hidden { opacity: 0; }
+
+    @media (max-width: 768px) {
+      * { cursor: auto !important; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ══════════════════════════════════════
+       TEXT SCRAMBLE
+    ══════════════════════════════════════ */
+    .scramble-char {
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    .word {
+      display: inline-block;
+      transition: opacity 0.1s;
+    }
+
+    /* ══════════════════════════════════════
+       SCROLL REVEAL SYSTEM
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* work cards staggered */
+    .work-card {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1),
+                  border-color 0.3s, box-shadow 0.3s !important;
+    }
+
+    .work-card.revealed {
+      opacity: 1;
+      transform: translateY(0) !important;
+    }
+
+    .work-card:nth-child(1) { transition-delay: 0ms !important; }
+    .work-card:nth-child(2) { transition-delay: 100ms !important; }
+    .work-card:nth-child(3) { transition-delay: 200ms !important; }
+    .work-card:nth-child(4) { transition-delay: 300ms !important; }
+
+    /* service items staggered */
+    .service-item {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.6s cubic-bezier(0.16,1,0.3,1),
+                  padding-left 0.3s !important;
+    }
+
+    .service-item.revealed {
+      opacity: 1;
+      transform: translateX(0) !important;
+    }
+
+    .service-item:nth-child(1) { transition-delay: 0ms !important; }
+    .service-item:nth-child(2) { transition-delay: 120ms !important; }
+    .service-item:nth-child(3) { transition-delay: 240ms !important; }
+
+    /* tool chips */
+    .tool-chip {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.5s cubic-bezier(0.16,1,0.3,1),
+                  background 0.2s, border-color 0.2s, color 0.2s !important;
+    }
+
+    .tool-chip.revealed {
+      opacity: 1;
+      transform: scale(1) !important;
+    }
+
+    .tool-chip:nth-child(1) { transition-delay: 0ms !important; }
+    .tool-chip:nth-child(2) { transition-delay: 60ms !important; }
+    .tool-chip:nth-child(3) { transition-delay: 120ms !important; }
+    .tool-chip:nth-child(4) { transition-delay: 180ms !important; }
+    .tool-chip:nth-child(5) { transition-delay: 240ms !important; }
+
+    /* quote section */
+    .quote-text, .quote-attr, .cta-sub, .cta-buttons {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .quote-text.revealed,
+    .quote-attr.revealed,
+    .cta-sub.revealed,
+    .cta-buttons.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-attr { transition-delay: 120ms; }
+    .cta-sub    { transition-delay: 200ms; }
+    .cta-buttons { transition-delay: 320ms; }
+
+    /* ══════════════════════════════════════
+       SMOOTH HERO — remove old CSS animations
+       on elements now handled by JS
+    ══════════════════════════════════════ */
+    .hero-eyebrow,
+    .hero-subtitle,
+    .hero-desc,
+    .hero-actions,
+    .hero-stats {
+      animation: none !important;
+      opacity: 0;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div id="cursorDot" class="cursor-dot"></div>
+  <div id="cursorRing" class="cursor-ring"></div>
 
   <!-- ── NAVBAR ── -->
   <nav id="navbar">
@@ -1198,7 +1365,7 @@
 
     <div class="hero-eyebrow">Video Editor & Creative Director</div>
     <div class="hero-line"></div>
-    <h1 class="hero-title">David<br><span class="accent">Sunday</span></h1>
+    <h1 class="hero-title"><span class="word" data-text="DAVID" style="opacity:0">DAVID</span><br><span class="word accent" data-text="SUNDAY" style="opacity:0">SUNDAY</span></h1>
     <p class="hero-subtitle">Storyteller · Editor · Brand Builder</p>
     <p class="hero-desc">
       Turning ideas into content that converts. I combine technical precision with 
@@ -1213,15 +1380,15 @@
 
     <div class="hero-stats">
       <div class="stat">
-        <span class="stat-num">500<span class="acc">K+</span></span>
+        <span class="stat-num" data-count="500K+">500<span class="acc">K+</span></span>
         <span class="stat-label">Impressions Across Platforms</span>
       </div>
       <div class="stat">
-        <span class="stat-num">3<span class="acc">+</span></span>
+        <span class="stat-num" data-count="3+">3<span class="acc">+</span></span>
         <span class="stat-label">Brands Launched</span>
       </div>
       <div class="stat">
-        <span class="stat-num">5<span class="acc">+</span></span>
+        <span class="stat-num" data-count="5+">5<span class="acc">+</span></span>
         <span class="stat-label">Years Experience</span>
       </div>
       <div class="stat">
@@ -1238,13 +1405,13 @@
 
   <!-- ── WORK SECTION ── -->
   <section id="work" class="section-pad" aria-label="Portfolio Work Samples">
-    <span class="section-label">Selected Work</span>
-    <h2 class="section-title">What I've<br>Built</h2>
+    <span class="section-label reveal" data-delay="0">Selected Work</span>
+    <h2 class="section-title reveal" data-delay="100">What I've<br>Built</h2>
 
     <div class="work-grid">
 
       <!-- Web3 Content -->
-      <div class="work-card" data-cat="web3" data-video="BCBsEfB6Dt0" onclick="openModal(this)">
+      <div class="work-card reveal" data-cat="web3" data-video="BCBsEfB6Dt0" onclick="openModal(this)">
         <div class="work-card-thumb">
           <img src="https://img.youtube.com/vi/BCBsEfB6Dt0/hqdefault.jpg" alt="Web3 Content" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;"/>
           <div class="play-btn">
@@ -1260,7 +1427,7 @@
       </div>
 
       <!-- Brand Videos -->
-      <div class="work-card" data-cat="brand" data-video="WTLzV3gOUDU" onclick="openModal(this)">
+      <div class="work-card reveal" data-cat="brand" data-video="WTLzV3gOUDU" onclick="openModal(this)">
         <div class="work-card-thumb">
           <img src="https://img.youtube.com/vi/WTLzV3gOUDU/hqdefault.jpg" alt="Brand Videos" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;"/>
           <div class="play-btn">
@@ -1276,7 +1443,7 @@
       </div>
 
       <!-- Educational Explainers -->
-      <div class="work-card" data-cat="edu" data-video="NBXPUDqVM60" onclick="openModal(this)">
+      <div class="work-card reveal" data-cat="edu" data-video="NBXPUDqVM60" onclick="openModal(this)">
         <div class="work-card-thumb">
           <img src="https://img.youtube.com/vi/NBXPUDqVM60/hqdefault.jpg" alt="Educational Explainers" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;"/>
           <div class="play-btn">
@@ -1292,7 +1459,7 @@
       </div>
 
       <!-- Product Hype / Launch -->
-      <div class="work-card" data-cat="hype" data-video="WopO9VJ38jc" onclick="openModal(this)">
+      <div class="work-card reveal" data-cat="hype" data-video="WopO9VJ38jc" onclick="openModal(this)">
         <div class="work-card-thumb">
           <img src="https://img.youtube.com/vi/WopO9VJ38jc/hqdefault.jpg" alt="Product Hype" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;"/>
           <div class="play-btn">
@@ -1319,8 +1486,8 @@
     <div class="services-layout">
 
       <div class="services-left">
-        <span class="section-label">What I Offer</span>
-        <h2 class="section-title">Services</h2>
+        <span class="section-label reveal" data-delay="0">What I Offer</span>
+        <h2 class="section-title reveal" data-delay="100">Services</h2>
         <p class="services-tagline">
           Every project is handled with intention — from the first creative brief to the final export. 
           No handoffs to juniors. No compromised quality. Just focused, high-impact work.
@@ -1329,17 +1496,17 @@
         <div class="tools-row">
           <span class="tools-label">Tech Stack & Tools</span>
           <div class="tools-list">
-            <span class="tool-chip">DaVinci Resolve</span>
-            <span class="tool-chip">Alight Motion</span>
-            <span class="tool-chip">Premiere Pro</span>
-            <span class="tool-chip">Canva</span>
-            <span class="tool-chip">OBS</span>
+            <span class="tool-chip reveal">DaVinci Resolve</span>
+            <span class="tool-chip reveal">Alight Motion</span>
+            <span class="tool-chip reveal">Premiere Pro</span>
+            <span class="tool-chip reveal">Canva</span>
+            <span class="tool-chip reveal">OBS</span>
           </div>
         </div>
       </div>
 
       <div class="services-right">
-        <div class="service-item">
+        <div class="service-item reveal">
           <span class="service-num">01</span>
           <div class="service-info">
             <div class="service-name">Video Editing</div>
@@ -1348,7 +1515,7 @@
           <span class="service-icon">🎬</span>
         </div>
 
-        <div class="service-item">
+        <div class="service-item reveal">
           <span class="service-num">02</span>
           <div class="service-info">
             <div class="service-name">Motion Graphics</div>
@@ -1357,7 +1524,7 @@
           <span class="service-icon">✨</span>
         </div>
 
-        <div class="service-item">
+        <div class="service-item reveal">
           <span class="service-num">03</span>
           <div class="service-info">
             <div class="service-name">Creative Direction</div>
@@ -1374,15 +1541,15 @@
   <section id="cta" class="section-pad">
     <div class="cta-inner">
       <span class="quote-mark">"</span>
-      <h2 class="quote-text">Content is King,<br>but <span class="acc">Context is God.</span></h2>
-      <p class="quote-attr">— Gary Vaynerchuk (Gary Vee)</p>
+      <h2 class="quote-text reveal">Content is King,<br>but <span class="acc">Context is God.</span></h2>
+      <p class="quote-attr reveal">— Gary Vaynerchuk (Gary Vee)</p>
 
-      <p class="cta-sub">
+      <p class="cta-sub reveal">
         You don't just need more content — you need content that means something to the right people.<br>
         Let's build that together.
       </p>
 
-      <div class="cta-buttons">
+      <div class="cta-buttons reveal">
         <a href="https://wa.me/message/7QHPBSUKKICOA1" target="_blank" class="btn-wa">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Schedule a Call
@@ -1410,13 +1577,264 @@
   </div>
 
   <script>
-    // Navbar scroll effect
+    const isMobile = () => window.innerWidth <= 768;
+
+    /* ═══════════════════════════════════════════
+       1. CUSTOM MAGNETIC CURSOR
+    ═══════════════════════════════════════════ */
+    const cursorDot  = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+
+    if (!isMobile() && cursorDot && cursorRing) {
+      let mx = -100, my = -100;
+      let rx = -100, ry = -100;
+      let isHovering = false;
+
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursorDot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+      });
+
+      // Smooth ring follow
+      function animateRing() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        cursorRing.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Magnetic targets
+      const magnetTargets = document.querySelectorAll(
+        '.btn-primary, .btn-secondary, .nav-cta, .btn-wa, .btn-x, .btn-outline, .work-card, .nav-links a'
+      );
+
+      magnetTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorRing.classList.add('expanded');
+          cursorDot.classList.add('hidden');
+          isHovering = true;
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorRing.classList.remove('expanded');
+          cursorDot.classList.remove('hidden');
+          isHovering = false;
+          el.style.transform = '';
+        });
+        el.addEventListener('mousemove', e => {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) * 0.28;
+          const dy = (e.clientY - cy) * 0.28;
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+          el.style.transition = 'transform 0.15s ease';
+        });
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursorDot.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+      });
+      document.addEventListener('mouseenter', () => {
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       2. TEXT SCRAMBLE EFFECT (hero title)
+    ═══════════════════════════════════════════ */
+    class TextScramble {
+      constructor(el) {
+        this.el = el;
+        this.chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$';
+        this.update = this.update.bind(this);
+      }
+      setText(newText) {
+        const old = this.el.innerText;
+        const len = Math.max(old.length, newText.length);
+        const promise = new Promise(res => this.resolve = res);
+        this.queue = [];
+        for (let i = 0; i < len; i++) {
+          const from = old[i] || '';
+          const to = newText[i] || '';
+          const start = Math.floor(Math.random() * 14);
+          const end = start + Math.floor(Math.random() * 14);
+          this.queue.push({ from, to, start, end });
+        }
+        cancelAnimationFrame(this.frameReq);
+        this.frame = 0;
+        this.update();
+        return promise;
+      }
+      update() {
+        let output = '';
+        let complete = 0;
+        for (let i = 0, n = this.queue.length; i < n; i++) {
+          let { from, to, start, end, char } = this.queue[i];
+          if (this.frame >= end) {
+            complete++;
+            output += to;
+          } else if (this.frame >= start) {
+            if (!char || Math.random() < 0.28) {
+              char = this.chars[Math.floor(Math.random() * this.chars.length)];
+              this.queue[i].char = char;
+            }
+            output += `<span class="scramble-char">${char}</span>`;
+          } else {
+            output += from;
+          }
+        }
+        this.el.innerHTML = output;
+        if (complete === this.queue.length) {
+          this.resolve();
+        } else {
+          this.frameReq = requestAnimationFrame(this.update);
+          this.frame++;
+        }
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       3. HERO ENTRANCE — staggered word reveal
+    ═══════════════════════════════════════════ */
+    function heroEntrance() {
+      // Scramble "DAVID" then "SUNDAY"
+      const titleEl = document.querySelector('.hero-title');
+      if (titleEl) {
+        const words = titleEl.querySelectorAll('.word');
+        words.forEach((word, i) => {
+          setTimeout(() => {
+            word.style.opacity = '1';
+            const scrambler = new TextScramble(word);
+            scrambler.setText(word.dataset.text);
+          }, 400 + i * 180);
+        });
+      }
+
+      // Slide-up each hero child with stagger
+      const heroChildren = document.querySelectorAll(
+        '.hero-eyebrow, .hero-line, .hero-subtitle, .hero-desc, .hero-actions, .hero-stats'
+      );
+      heroChildren.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(32px)';
+        el.style.transition = 'none';
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 600 + i * 110);
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       4. SCROLL-TRIGGERED REVEALS (IntersectionObserver)
+    ═══════════════════════════════════════════ */
+    function initScrollReveals() {
+      const revealEls = document.querySelectorAll(
+        '.reveal, .work-card, .service-item, .tool-chip, .quote-text, .quote-attr, .cta-sub, .cta-buttons'
+      );
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const delay = el.dataset.delay || 0;
+            setTimeout(() => el.classList.add('revealed'), Number(delay));
+            obs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      revealEls.forEach(el => obs.observe(el));
+    }
+
+    /* ═══════════════════════════════════════════
+       5. ANIMATED STAT COUNTERS
+    ═══════════════════════════════════════════ */
+    function animateCounter(el, target, suffix, duration = 1400) {
+      let start = 0;
+      const step = timestamp => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + suffix;
+      };
+      requestAnimationFrame(step);
+    }
+
+    function initCounters() {
+      const statNums = document.querySelectorAll('.stat-num');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const text = el.dataset.count || '';
+            const num = parseInt(text);
+            const suffix = text.replace(String(num), '');
+            if (!isNaN(num)) animateCounter(el, num, suffix);
+            obs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      statNums.forEach(el => obs.observe(el));
+    }
+
+    /* ═══════════════════════════════════════════
+       6. WORK CARD 3D TILT
+    ═══════════════════════════════════════════ */
+    function initCardTilt() {
+      if (isMobile()) return;
+      document.querySelectorAll('.work-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width  - 0.5;
+          const y = (e.clientY - rect.top)  / rect.height - 0.5;
+          card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px) scale(1.02)`;
+          card.style.transition = 'transform 0.1s ease';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          card.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+        });
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       7. PARALLAX HERO BG TEXT
+    ═══════════════════════════════════════════ */
+    function initParallax() {
+      if (isMobile()) return;
+      const bgText = document.querySelector('.hero-bg-text');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (bgText) bgText.style.transform = `translateY(calc(-50% + ${y * 0.25}px))`;
+      }, { passive: true });
+    }
+
+    /* ═══════════════════════════════════════════
+       8. SMOOTH SECTION TRANSITIONS
+          (horizontal line wipe on section labels)
+    ═══════════════════════════════════════════ */
+    function initSectionLines() {
+      document.querySelectorAll('.section-label').forEach(label => {
+        label.style.setProperty('--line-w', '0px');
+      });
+    }
+
+    /* ═══════════════════════════════════════════
+       9. NAVBAR scroll + hamburger
+    ═══════════════════════════════════════════ */
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 20);
-    });
+    }, { passive: true });
 
-    // Hamburger menu toggle
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
 
@@ -1432,15 +1850,13 @@
       document.body.style.overflow = '';
     }
 
-    // Close menu on outside click
-    document.addEventListener('click', (e) => {
-      if (!navbar.contains(e.target) && !mobileMenu.contains(e.target)) {
-        closeMobileMenu();
-      }
+    document.addEventListener('click', e => {
+      if (!navbar.contains(e.target) && !mobileMenu.contains(e.target)) closeMobileMenu();
     });
 
-
-    // Modal
+    /* ═══════════════════════════════════════════
+       10. VIDEO MODAL
+    ═══════════════════════════════════════════ */
     function openModal(card) {
       const videoId = card.getAttribute('data-video');
       document.getElementById('modalIframe').src =
@@ -1462,7 +1878,21 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeModal();
     });
-  </script>  <!-- ── VERCEL ANALYTICS ── -->
+
+    /* ═══════════════════════════════════════════
+       INIT ALL
+    ═══════════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', () => {
+      heroEntrance();
+      initScrollReveals();
+      initCounters();
+      initCardTilt();
+      initParallax();
+      initSectionLines();
+    });
+  </script>
+
+  <!-- ── VERCEL ANALYTICS ── -->
   <script defer src="/_vercel/insights/script.js"></script>
 
 </body>
